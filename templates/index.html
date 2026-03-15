@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Office Assistant Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-container">
+        <aside class="sidebar">
+            <h2 class="logo">OFFICE AI</h2>
+            <nav>
+                <button class="nav-btn active" onclick="showSection('meeting')">Meeting Hub</button>
+                <button class="nav-btn" onclick="showSection('resume')">Talent AI</button>
+                <button class="nav-btn" onclick="showSection('doc')">Doc Intelligence</button>
+                <button class="nav-btn" onclick="showSection('tasks')">Task Matrix</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div id="meeting" class="section">
+                <h1>Meeting Intelligence</h1>
+                <textarea id="meeting-text" placeholder="Paste transcript here..."></textarea>
+                <div class="btn-row">
+                    <button class="main-btn" onclick="runAI('meeting')">Generate Analysis</button>
+                    <button class="dl-btn" id="dl-meeting" onclick="downloadReport('meeting')">Download Report</button>
+                </div>
+                <div id="meeting-out" class="output"></div>
+            </div>
+
+            <div id="resume" class="section" style="display:none">
+                <h1>Talent Scanner</h1>
+                <textarea id="jd-text" placeholder="Job Description..." style="height: 100px;"></textarea>
+                <textarea id="resume-text" placeholder="Paste Resume text here..."></textarea>
+                <div class="btn-row">
+                    <button class="main-btn" onclick="runAI('resume')">Calculate Match</button>
+                    <button class="dl-btn" id="dl-resume" onclick="downloadReport('resume')">Download Report</button>
+                </div>
+                <div id="resume-out" class="output"></div>
+            </div>
+
+            <div id="doc" class="section" style="display:none">
+                <h1>Document AI</h1>
+                <div class="upload-zone">
+                    <input type="file" id="file-picker" onchange="handleFileUpload(event)">
+                </div>
+                <textarea id="doc-text" placeholder="File content will appear here..."></textarea>
+                <div class="btn-row">
+                    <button class="main-btn" onclick="runAI('doc')">Analyze</button>
+                    <button class="dl-btn" id="dl-doc" onclick="downloadReport('doc')">Download Report</button>
+                </div>
+                <div id="doc-out" class="output"></div>
+            </div>
+
+            <div id="tasks" class="section" style="display:none">
+                <h1>Task Matrix</h1>
+                <div class="task-form">
+                    <input type="text" id="t-name" placeholder="New objective...">
+                    <input type="date" id="t-date">
+                    <button class="main-btn" onclick="addTask()">Deploy</button>
+                </div>
+                <div id="task-list"></div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Alex Smith",
+    "skills_detected": ["Python", "Flask", "JavaScript"],
+    "match_score_percent": 92
+  },
+  {
+    "name": "Jordan Lee",
+    "skills_detected": ["HTML", "CSS"],
+    "match_score_percent": 45
+  }
+]

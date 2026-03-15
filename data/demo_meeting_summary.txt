@@ -1,0 +1,4 @@
+Summary: Weekly Sync
+Discussion: Project timeline, API limits.
+Action Items: Implement daily limiter.
+Decisions: Use Gemini Flash for speed.
